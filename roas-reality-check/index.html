@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ROAS Reality Check · David Cvetkovic</title>
+<meta name="description" content="Does your store make money, and does buying a new customer on Meta pay? Two answers from the same 30 days. A free tool for DTC brands. All math runs in your browser.">
+<meta property="og:title" content="The ROAS Reality Check">
+<meta property="og:description" content="Does your store make money, and does buying a new customer on Meta pay? Two answers from the same 30 days. Free, runs in your browser, nothing stored.">
+<meta property="og:image" content="https://davidcvetko.com/roas-reality-check/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidcvetko.com/roas-reality-check/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://davidcvetko.com/roas-reality-check/">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/site.css?v=20261011d">
+<style>
+.rrc{--wrap:1120px}
+.rrc .tile{min-height:0;height:auto}
+.rrc .text-col{text-align:left;margin:0}
+.rrc-foot{border-top:1px solid var(--hairline);padding:24px 0;font-size:14px;color:var(--muted)}
+.rrc-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rrc h1,.rrc h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;margin:0;color:var(--ink);text-wrap:balance}
+.rrc h1{font-size:80px;line-height:.98}
+.rrc h2{font-size:64px;line-height:1}
+.rrc h3{font-family:var(--font-body);font-weight:600;font-size:20px;line-height:1.3;margin:0;color:var(--ink)}
+.rrc :focus-visible{outline:2px solid var(--accent-focus);outline-offset:2px}
+.rrc .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.rrc .kicker{display:block;font-size:14px;font-weight:600;color:var(--accent);margin-bottom:16px}
+.rrc .mono{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.rrc /* Header */
+.hero{padding:80px 0 48px;text-align:center}
+.rrc .hero .lede{max-width:640px;margin:20px auto 0}
+.rrc .hero .privacy{font-size:14px;color:var(--muted);margin-top:12px}
+.rrc .cur-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.rrc .cur-row label{font-size:14px;font-weight:600;color:var(--ink)}
+.rrc .cur-note{font-size:14px;color:var(--muted);max-width:560px;margin:10px auto 0}
+.rrc .vat-note{color:var(--ink);font-weight:600}
+.rrc .vat-note[hidden]{display:none}
+.rrc .check-note{font-size:14px;font-weight:600;color:var(--ink);border-left:3px solid var(--ink);padding-left:12px}
+.rrc .check-note[hidden]{display:none}
+.rrc .range-note{font-size:14px;color:var(--muted)}
+.rrc .range-note[hidden]{display:none}
+.rrc /* Section scaffolding */
+.part{padding:64px 0;border-top:1px solid var(--hairline)}
+.rrc .part-head{max-width:var(--text-col)}
+.rrc .part-head p{margin-top:16px}
+.rrc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px;margin-top:36px}
+.rrc .grid.two{grid-template-columns:repeat(2,1fr);max-width:var(--text-col)}
+.rrc /* Inputs */
+.fld{display:grid;gap:6px;align-content:start}
+.rrc .fld label{font-size:14px;font-weight:600;color:var(--ink)}
+.rrc .inwrap{position:relative}
+.rrc .inwrap input,.rrc select{width:100%;font-size:17px;padding:12px 16px;border:1px solid var(--hairline);border-radius:4px;background:var(--ground);color:var(--ink)}
+.rrc .inwrap input{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.rrc .inwrap .unit{position:absolute;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted);pointer-events:none}
+.rrc .inwrap .unit.l{left:14px}
+.rrc .inwrap .unit.r{right:14px}
+.rrc .inwrap input.pl{padding-left:46px}
+.rrc .inwrap input.pr{padding-right:40px}
+.rrc .inwrap .unit[hidden]{display:none}
+.rrc select{width:auto;font-family:var(--font-body)}
+.rrc .fld select{width:100%}
+.rrc .hint{font-size:14px;color:var(--muted);line-height:1.4}
+.rrc .fee-row{display:flex;gap:8px;align-items:center}
+.rrc .fee-row[hidden]{display:none}
+.rrc .fee-row .inwrap{flex:1}
+.rrc .fee-row .plus{color:var(--muted);font-weight:600}
+.rrc .cogs-row{display:flex;gap:8px}
+.rrc .cogs-row .inwrap{flex:1}
+.rrc .seg{display:flex;border:1px solid var(--hairline);border-radius:4px;overflow:hidden;flex:none}
+.rrc .seg button{border:0;background:var(--ground);color:var(--muted);font-size:15px;font-weight:600;padding:0 14px;cursor:pointer;min-width:44px}
+.rrc .seg button.on{background:var(--accent);color:var(--accent-ink)}
+.rrc details.adv{margin-top:4px}
+.rrc details.adv summary{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;padding:6px 0}
+.rrc details.adv .fields{display:grid;gap:16px;margin-top:12px}
+.rrc /* Section 1 results */
+.res1{margin-top:36px}
+.rrc .tile-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rrc .tile{padding:22px 24px;border-radius:4px;display:flex;flex-direction:column;gap:8px}
+.rrc .tile:nth-child(1){background:var(--tile-1)}
+.rrc .tile:nth-child(2){background:var(--tile-2)}
+.rrc .tile:nth-child(3){background:var(--tile-3)}
+.rrc .tile:nth-child(4){background:var(--tile-4)}
+.rrc .tile .fig{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;font-size:30px;line-height:1.1;color:var(--tile-ink);white-space:nowrap}
+.rrc .tile .cap{font-size:14px;font-weight:600;color:var(--tile-ink);line-height:1.3}
+.rrc .split1{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;align-items:start}
+.rrc .po{border:1px solid var(--hairline);border-radius:4px;padding:8px 20px}
+.rrc .po-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--hairline);font-size:15px}
+.rrc .po-row:last-child{border-bottom:0;font-weight:600;color:var(--ink)}
+.rrc .po-row .v{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.rrc .wf-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.rrc .wf-bar{display:flex;height:28px;border-radius:4px;overflow:hidden;background:var(--canvas-alt)}
+.rrc .wf-seg{height:100%}
+.rrc .wf-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px}
+.rrc .wf-key{display:inline-flex;align-items:center;gap:6px}
+.rrc .wf-key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.rrc .wf-key b{font-family:var(--font-mono);font-weight:500;color:var(--ink)}
+.rrc .s1-line{margin-top:16px;font-size:15px}
+.rrc /* The two views */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.rrc .view{border:1px solid var(--hairline);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.rrc .view .fields{display:grid;gap:16px}
+.rrc .view .q{margin-top:-8px}
+.rrc .res{border-top:1px solid var(--hairline);padding-top:20px;display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.rrc .verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rrc .pill{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:7px 12px;border-radius:9999px;white-space:nowrap}
+.rrc .pill.pays{background:var(--tile-2);color:var(--tile-ink)}
+.rrc .pill.loses{background:var(--ink);color:#ffffff}
+.rrc .pill.est{background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rrc .big{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;font-size:40px;line-height:1.1;color:var(--ink)}
+.rrc .big.pos{color:var(--accent)}
+.rrc .big-sub{font-size:14px;color:var(--muted);margin-top:-8px}
+.rrc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rrc .cell{background:var(--tile-1);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.rrc .cell .fig{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;font-size:22px;color:var(--tile-ink);line-height:1.15}
+.rrc .cell .cap{font-size:13px;font-weight:600;color:var(--tile-ink);line-height:1.3}
+.rrc .cell .vs{font-size:13px;color:var(--body);line-height:1.3}
+.rrc .move{font-size:15px;line-height:1.5}
+.rrc .move strong,.rrc .gap strong,.rrc .vtext strong,.rrc .why-now strong{font-family:var(--font-mono);font-weight:500;color:var(--ink)}
+.rrc /* The gap */
+.gap{margin-top:24px;background:var(--tile-1);border-radius:4px;padding:28px 32px}
+.rrc .gap .kicker{margin-bottom:10px}
+.rrc .gap-line{font-size:19px;line-height:1.5;color:var(--ink);max-width:900px}
+.rrc .gap-warn{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink);border-left:3px solid var(--ink);padding-left:12px}
+.rrc .gap-warn[hidden]{display:none}
+.rrc /* Result card used by sections 3 and 4 */
+.card{border:1px solid var(--hairline);border-radius:4px;padding:28px;margin-top:36px;display:flex;flex-direction:column;gap:18px}
+.rrc .card .readout{font-size:14px;color:var(--muted)}
+.rrc .card .pair{max-width:680px}
+.rrc .vtext{font-size:16px;line-height:1.55;color:var(--body)}
+.rrc .vtext p+p{margin-top:10px}
+.rrc .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rrc .band{text-align:center;font-size:13px;font-weight:600;padding:10px 6px;border-radius:4px;background:var(--canvas-alt);color:var(--muted)}
+.rrc .band.on-good{background:var(--tile-2);color:var(--tile-ink)}
+.rrc .band.on-warn{background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rrc .band.on-bad{background:var(--ink);color:#ffffff}
+.rrc .note{font-size:14px;color:var(--muted);line-height:1.45}
+.rrc /* How it's calculated */
+details.how{margin-top:24px;border:1px solid var(--hairline);border-radius:4px;padding:0 20px}
+.rrc .card details.how{margin-top:0}
+.rrc details.how summary{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;padding:14px 0}
+.rrc .how-body{padding-bottom:18px;font-size:15px}
+.rrc .how-body p+p{margin-top:10px}
+.rrc .frm{font-family:var(--font-mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--canvas-alt);border-radius:4px;padding:14px 16px;margin:10px 0;color:var(--ink)}
+.rrc .asm{font-weight:600;color:var(--ink);margin-top:12px}
+.rrc .how-body ul{margin:8px 0 0;padding-left:20px}
+.rrc .how-body li{margin:4px 0}
+.rrc /* Reframe + CTA */
+.reframe{background:var(--canvas-alt)}
+.rrc .reframe .text-col{max-width:var(--text-col)}
+.rrc .reframe .text-col > p{margin-top:16px}
+.rrc .cta{margin-top:40px;border-top:1px solid var(--hairline);padding-top:32px}
+.rrc .cta p{margin-top:14px}
+.rrc .cta p:first-child{margin-top:0}
+.rrc .cta-primary{font-weight:600;color:var(--ink)}
+.rrc .why-now{font-size:16px}
+.rrc .cta-scarcity{font-size:15px;color:var(--muted)}
+.rrc .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.rrc .btn{display:inline-block;font-size:15px;font-weight:600;padding:14px 24px;border-radius:9999px;border:0;cursor:pointer;line-height:1;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
+.rrc .btn:hover{background:#5A2588;color:var(--accent-ink)}
+.rrc .btn:active{transform:scale(0.97)}
+.rrc .btn.ghost{background:var(--ground);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.rrc .btn.ghost:hover{background:var(--tile-1);color:var(--accent)}
+.rrc /* Phone live bar */
+#live-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ground);border-top:1px solid var(--hairline);padding:12px 16px calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:14px}
+#live-bar .lb-val{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+#live-bar .lb-val strong{font-family:var(--font-mono);font-weight:500;color:var(--ink)}
+#live-bar .lb-go{color:var(--accent);font-weight:600;white-space:nowrap;flex:none}
+@media (max-width:900px){
+.rrc .views,.rrc .split1{grid-template-columns:1fr}
+.rrc .grid{grid-template-columns:repeat(2,1fr)}
+.rrc .tile-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+.rrc .wrap{padding:0 16px}
+.rrc .hero{padding:56px 0 36px;text-align:left}
+.rrc .hero .lede,.rrc .cur-note{margin-left:0}
+.rrc .cur-row{justify-content:flex-start}
+.rrc h1{font-size:52px}
+.rrc h2{font-size:36px}
+.rrc .part{padding:48px 0}
+.rrc .grid,.rrc .grid.two{grid-template-columns:1fr}
+.rrc .view,.rrc .card{padding:20px}
+.rrc .big{font-size:30px}
+.rrc .cell .fig{font-size:18px}
+.rrc .tile{padding:16px}
+.rrc .tile .fig{font-size:22px}
+.rrc .gap{padding:20px}
+.rrc .gap-line{font-size:17px}
+#live-bar.on{display:flex}
+}
+@media (max-width:400px){
+.rrc h1{font-size:44px}
+.rrc .pair{grid-template-columns:1fr}
+.rrc .tile-row{grid-template-columns:1fr}
+.rrc .tile{flex-direction:row;align-items:center;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">David Cvetkovic</a>
+    <nav aria-label="Primary">
+      <ul class="site-nav">
+        <li><a href="/how-it-works/">How it works</a></li>
+        <li><a href="/case-studies/">Case studies</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/roas-reality-check/" aria-current="page">ROAS Reality Check</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="/#contact">Book the 20-minute call</a>
+  </div>
+</header>
+
+<main id="main" class="rrc">
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">Free tool &middot; DTC brands on Meta</span>
+    <h1>The ROAS Reality Check</h1>
+    <p class="lede">Blended ROAS tells you whether your store makes money. It can't tell you whether buying a new customer on Meta pays. Two minutes with your numbers gives you both answers.</p>
+    <p class="privacy">All the math runs in your browser. Nothing is stored.</p>
+    <div class="cur-row">
+      <label for="currency">Your currency</label>
+      <select id="currency">
+        <option value="USD" selected>US dollar ($)</option>
+        <option value="EUR">Euro (&euro;)</option>
+        <option value="GBP">Pound (&pound;)</option>
+        <option value="CAD">Canadian dollar (CA$)</option>
+        <option value="AUD">Australian dollar (A$)</option>
+      </select>
+    </div>
+    <p class="cur-note">Ads Manager and Shopify can report in different currencies. Convert everything to one before you type.</p>
+    <p class="cur-note vat-note" id="vat-note" hidden>Enter every amount without VAT. Shelf prices and Shopify's sales figures may include it; take it out first, or every verdict below reads better than it is.</p>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 1: ONE ORDER ============ -->
+<section class="part" id="s1">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="kicker">1 &middot; One order</span>
+      <h2>What one order keeps</h2>
+      <p>Before any ad spend, what does an average order leave you? Shipping, fees and returns eat it quietly. Example figures are filled in; replace them with yours. Everything recalculates as you type.</p>
+    </div>
+
+    <div class="grid">
+      <div class="fld">
+        <label for="aov">Average order value, after discounts</label>
+        <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="aov" value="60" min="1" step="1" inputmode="decimal"></div>
+        <p class="hint">Shopify's AOV is already after discounts. Before tax.</p>
+      </div>
+      <div class="fld">
+        <label for="cogs">Product cost (COGS)</label>
+        <div class="cogs-row">
+          <div class="inwrap"><span class="unit l cur" id="cogs-unit-l" hidden>$</span><input class="pr" type="number" id="cogs" value="30" min="0" step="1" inputmode="decimal"><span class="unit r" id="cogs-unit-r">%</span></div>
+          <div class="seg" role="group" aria-label="COGS unit">
+            <button type="button" id="cogs-pct" class="on" aria-pressed="true">%</button>
+            <button type="button" id="cogs-usd" aria-pressed="false"><span class="cur">$</span></button>
+          </div>
+        </div>
+        <p class="hint" id="cogs-hint">As a share of order value.</p>
+      </div>
+      <div class="fld">
+        <label for="ship">Shipping and fulfillment per order</label>
+        <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="ship" value="8" min="0" step="0.5" inputmode="decimal"></div>
+        <p class="hint">Pick, pack and postage, per order shipped.</p>
+      </div>
+      <div class="fld">
+        <label for="platform">Payment processing</label>
+        <select id="platform">
+          <option value="shopify-basic" selected>Shopify &middot; Basic (2.9% + 30&cent;)</option>
+          <option value="shopify-grow">Shopify &middot; Grow (2.7% + 30&cent;)</option>
+          <option value="shopify-advanced">Shopify &middot; Advanced (2.5% + 30&cent;)</option>
+          <option value="woo">WooCommerce &middot; WooPayments / Stripe (2.9% + 30&cent;)</option>
+          <option value="custom">Custom rate&hellip;</option>
+        </select>
+        <div class="fee-row" id="custom-fee-wrap" hidden>
+          <div class="inwrap"><input class="pr" type="number" id="fees" value="3" min="0" max="20" step="0.1" inputmode="decimal" aria-label="Custom rate, percent"><span class="unit r">%</span></div>
+          <span class="plus">+</span>
+          <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="fees-fixed" value="0.30" min="0" max="5" step="0.05" inputmode="decimal" aria-label="Custom fee per order"></div>
+        </div>
+        <p class="hint" id="platform-hint">Published online card rates, as of October 2026.</p>
+      </div>
+      <div class="fld">
+        <label for="ret">Return and refund rate</label>
+        <div class="inwrap"><input class="pr" type="number" id="ret" value="4" min="0" max="60" step="0.5" inputmode="decimal"><span class="unit r">%</span></div>
+        <p class="hint">Share of orders refunded, from your store's refund report. Apparel often runs 15 to 30%.</p>
+      </div>
+    </div>
+
+    <div class="res1" id="res1" aria-live="polite">
+      <div class="tile-row">
+        <div class="tile"><span class="fig" id="t-contrib"></span><span class="cap">Kept per order, before ads</span></div>
+        <div class="tile"><span class="fig" id="t-cm"></span><span class="cap">Contribution margin</span></div>
+        <div class="tile"><span class="fig" id="t-be"></span><span class="cap">Break-even ROAS</span></div>
+        <div class="tile"><span class="fig" id="t-becpa"></span><span class="cap">Break-even CPA</span></div>
+      </div>
+      <p class="s1-line" id="s1-line"></p>
+      <div class="split1">
+        <div class="po" id="po-table"></div>
+        <div>
+          <div class="wf-title">Where each <span class="cur">$</span>100 of an order goes</div>
+          <div class="wf-bar" id="wf-bar" role="img" aria-label="Order breakdown bar"></div>
+          <div class="wf-legend" id="wf-legend"></div>
+        </div>
+      </div>
+      <details class="how">
+        <summary>How this is calculated</summary>
+        <div class="how-body" id="how1"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: THE TWO VIEWS ============ -->
+<section class="part" id="s2">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="kicker">2 &middot; Two answers</span>
+      <h2>The store, and Meta</h2>
+      <p>Same 30 days, two questions. The store's question counts every order, wherever it came from. Meta's question counts only the purchases Meta bought.</p>
+    </div>
+
+    <div class="views">
+      <!-- Business -->
+      <div class="view" id="v-biz">
+        <div>
+          <span class="kicker">The store</span>
+          <h3 class="q">Does the store make money?</h3>
+        </div>
+        <div class="fields">
+          <div class="fld">
+            <label for="rev30">Store revenue, last 30 days, before refunds</label>
+            <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="rev30" value="60000" min="0" step="100" inputmode="decimal"></div>
+            <p class="hint">Your own store only, from every traffic source. In Shopify: Gross sales minus Discounts. Not Total sales, which already takes refunds out and adds shipping and tax. Sell on Amazon or wholesale too? Leave those out.</p>
+          </div>
+          <div class="fld">
+            <label for="spend30">Meta ad spend, last 30 days</label>
+            <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="spend30" value="15000" min="0" step="100" inputmode="decimal"></div>
+            <p class="hint">From Ads Manager, same 30 days, in your store's currency. If your ad account bills in another currency, convert it first.</p>
+          </div>
+          <details class="adv">
+            <summary>Other ad spend and fixed costs (optional)</summary>
+            <div class="fields">
+              <div class="fld">
+                <label for="other30">Other ad spend, last 30 days</label>
+                <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="other30" min="0" step="100" inputmode="decimal" placeholder="0"></div>
+                <p class="hint">Google, TikTok, influencers. Leave empty if Meta is your only paid channel.</p>
+              </div>
+              <div class="fld">
+                <label for="fixed30">Fixed costs per month</label>
+                <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="fixed30" min="0" step="100" inputmode="decimal" placeholder="0"></div>
+                <p class="hint">Team, tools, rent: costs that don't move with orders. If you also sell elsewhere, enter only this store's share.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="res" id="res2a" aria-live="polite">
+          <div class="verdict" id="biz-verdict"></div>
+          <div class="big" id="biz-big"></div>
+          <p class="big-sub" id="biz-big-sub"></p>
+          <div class="pair">
+            <div class="cell"><span class="cap">MER</span><span class="fig" id="biz-mer"></span><span class="vs" id="biz-mer-vs"></span></div>
+            <div class="cell"><span class="cap">Per order, after ads</span><span class="fig" id="biz-po"></span><span class="vs" id="biz-po-vs"></span></div>
+          </div>
+          <p class="move" id="biz-move"></p>
+        </div>
+      </div>
+
+      <!-- Meta -->
+      <div class="view" id="v-meta">
+        <div>
+          <span class="kicker">Meta</span>
+          <h3 class="q">Does a new customer on Meta pay?</h3>
+        </div>
+        <div class="fields">
+          <div class="fld">
+            <label for="purch30">Meta purchases, last 30 days</label>
+            <div class="inwrap"><input type="number" id="purch30" value="400" min="0" step="1" inputmode="numeric"></div>
+            <p class="hint">From Ads Manager, same 30 days, at your account's attribution setting (default: 7-day click, 1-day view). If customers take weeks to decide, Meta undercounts. Uses the Meta spend you entered for the store.</p>
+          </div>
+          <details class="adv">
+            <summary>Meta's buyers spend a different amount? (optional)</summary>
+            <div class="fields">
+              <div class="fld">
+                <label for="metaaov">Meta's average order value</label>
+                <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="metaaov" min="0" step="1" inputmode="decimal" placeholder="uses section 1"></div>
+                <p class="hint">Meta's purchase value divided by Meta purchases. Meta's figure can include shipping and tax, and it comes in your ad account's currency; take them out and convert it so it matches section 1. A discounted first order goes here too.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="res" id="res2b" aria-live="polite">
+          <div class="verdict" id="meta-verdict"></div>
+          <div class="big" id="meta-big"></div>
+          <p class="big-sub" id="meta-big-sub"></p>
+          <div class="pair">
+            <div class="cell"><span class="cap">Meta CPA</span><span class="fig" id="meta-cpa"></span><span class="vs" id="meta-cpa-vs"></span></div>
+            <div class="cell"><span class="cap">Meta's share of revenue</span><span class="fig" id="meta-share"></span><span class="vs">Roughly, the revenue Meta takes credit for</span></div>
+          </div>
+          <p class="move" id="meta-move"></p>
+          <p class="range-note" id="meta-range" hidden></p>
+          <p class="check-note" id="meta-check" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The gap -->
+    <div class="gap" id="gap" aria-live="polite">
+      <span class="kicker">The gap</span>
+      <p class="gap-line" id="gap-line"></p>
+      <p class="gap-warn" id="gap-warn" hidden></p>
+    </div>
+
+    <details class="how">
+      <summary>How this is calculated</summary>
+      <div class="how-body" id="how2"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: PAYBACK ============ -->
+<section class="part" id="s3">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="kicker">3 &middot; One customer</span>
+      <h2>Does a Meta customer pay you back?</h2>
+      <p>Section 2 judged the first order. This is the whole customer: what they cost, what they bring back over a year, and how fast the cash returns. The standard worth holding: a new customer's cost paid back within 30 days.</p>
+    </div>
+
+    <div class="grid two">
+      <div class="fld">
+        <label for="r30">Customers who reorder within 30 days</label>
+        <div class="inwrap"><input class="pr" type="number" id="r30" value="5" min="0" max="100" step="0.5" inputmode="decimal"><span class="unit r">%</span></div>
+        <p class="hint">Of first-time buyers, the share who order again inside 30 days. A subscription renewal billed on day 30 counts.</p>
+      </div>
+      <div class="fld">
+        <label for="orders12">Orders per customer over 12 months</label>
+        <div class="inwrap"><input type="number" id="orders12" value="1.4" min="1" step="0.1" inputmode="decimal"></div>
+        <p class="hint">Including the first order. 1.0 means nobody comes back.</p>
+      </div>
+      <details class="adv">
+        <summary>Repeat orders and new-customer CPA (optional)</summary>
+        <div class="fields">
+          <div class="fld">
+            <label for="repaov">Repeat order value</label>
+            <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="repaov" min="0" step="1" inputmode="decimal" placeholder="uses section 1"></div>
+            <p class="hint">What a returning customer's order is worth, if it differs from your average order (refills, accessories, a subscription price).</p>
+          </div>
+          <div class="fld">
+            <label for="ncpa">New-customer CPA</label>
+            <div class="inwrap"><span class="unit l cur">$</span><input class="pl" type="number" id="ncpa" min="0" step="1" inputmode="decimal" placeholder="uses Meta CPA"></div>
+            <p class="hint">What one truly new customer costs: Meta spend divided by first-time customers in Shopify's customer report, same 30 days. Left empty, we use Meta's CPA from section 2, which counts some returning buyers. Entered, it also decides section 2's Meta verdict.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" id="res3" aria-live="polite">
+      <div class="readout" id="pb-readout"></div>
+      <div class="verdict" id="pb-verdict"></div>
+      <div class="pair">
+        <div class="cell"><span class="cap">30-day cash : CAC</span><span class="fig" id="pb-30d"></span><span class="vs">1.00 or more means paid back inside 30 days</span></div>
+        <div class="cell"><span class="cap">LTGP : CAC, 12 months</span><span class="fig" id="pb-ltv"></span><span class="vs">Gross profit a customer brings in a year, per unit of cost to get them</span></div>
+      </div>
+      <p class="vtext" id="pb-msg"></p>
+      <p class="move" id="pb-move"></p>
+      <details class="how">
+        <summary>How this is calculated</summary>
+        <div class="how-body" id="how3"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: THE COIN-FLIP TEST ============ -->
+<section class="part" id="s4">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="kicker">4 &middot; Testing</span>
+      <h2>The Coin-Flip Test</h2>
+      <p>Testing more finds more winners, but only if each creative gets enough spend to prove itself. Your Meta spend and purchases from section 2 set two ceilings: how many creatives you can screen, and how many winners you can confirm.</p>
+    </div>
+
+    <div class="grid two">
+      <div class="fld">
+        <label for="tests">New creatives tested per week</label>
+        <div class="inwrap"><input type="number" id="tests" value="3" min="0" step="1" inputmode="numeric"></div>
+        <p class="hint">Net-new concepts or variants launched weekly.</p>
+      </div>
+    </div>
+
+    <div class="card" id="res4" aria-live="polite">
+      <div class="readout" id="conv-readout"></div>
+      <div class="pair">
+        <div class="cell"><span class="cap">Screening capacity</span><span class="fig" id="screen-cap"></span><span class="vs">Creatives per week that can get a fair kill-or-keep audition</span></div>
+        <div class="cell"><span class="cap">Confirmation capacity</span><span class="fig" id="confirm-cap"></span><span class="vs">Winners per week you can actually crown (~50 purchases each)</span></div>
+      </div>
+      <div class="bands">
+        <div class="band" id="band-good">Room to screen</div>
+        <div class="band" id="band-warn">Stretched</div>
+        <div class="band" id="band-bad">Over capacity</div>
+      </div>
+      <div class="vtext">
+        <div class="verdict" id="v-tag"></div>
+        <p id="v-p1" style="margin-top:10px"></p>
+        <p id="v-p2"></p>
+      </div>
+      <p class="note" id="cf-econ" hidden></p>
+      <p class="note">Both ceilings assume your full budget feeds testing. With scaled winners running, your practical capacity is lower.</p>
+      <p class="note" id="icp-note"></p>
+      <details class="how">
+        <summary>How this is calculated</summary>
+        <div class="how-body" id="how4"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: REFRAME + CTA ============ -->
+<section class="part reframe" id="s5">
+  <div class="wrap">
+    <div class="text-col">
+      <h2>Reading a test is not the same as learning from it.</h2>
+      <p>A screen tells you which creatives to kill. A confirmed winner tells you which ad won this week. Neither tells you why it won, which angle to push next, or what three months of tests have already ruled out. That is a learning system, and it is the difference between creative that compounds and creative that starts from zero every campaign.</p>
+      <p>The numbers above are the first page of that system. The rest is finding where your funnel leaks the margin this calculator just measured, and running tests that feed every result back into the next brief.</p>
+
+      <div class="cta" id="cta">
+        <p>I'm David. I run Meta ads and creative strategy for DTC brands. Most recently I took a brand from $10k to around $45k a month in six months, at roughly 3x the ad spend, with blended ROAS up from 0.95 to 2.28.</p>
+        <p>If your numbers came back leaky, I'll record you a short leak-map walkthrough of your account: what I'd fix first, <strong>within 48 hours</strong>. Free, because a few of these turn into client work. That's the whole deal. No pitch either way.</p>
+        <p>Numbers came back healthy? Then the real question is whether your testing compounds week over week. Same offer, different starting point.</p>
+        <p class="cta-primary">Screenshot your results. Reply with it wherever you found this link, and your leak map lands within 48 hours.</p>
+        <p class="why-now" id="why-now"></p>
+        <p class="cta-scarcity">I record every leak map myself, so they're capped at five a week. First come, first served.</p>
+        <div class="btn-row" id="email-row">
+          <a class="btn" id="gmail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cvetkovicd050@gmail.com&amp;su=ROAS%20Reality%20Check%20-%20leak%20map" target="_blank" rel="noopener">Email me (Gmail)</a>
+          <button class="btn ghost" id="copy-btn" type="button">Copy address</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="rrc-foot">
+  <div class="wrap">
+    <span>The ROAS Reality Check &middot; David Cvetkovic</span>
+    <span>Runs in your browser. Nothing you type leaves your browser.</span>
+  </div>
+</div>
+<div id="live-bar" role="button" tabindex="0" aria-label="Jump to results">
+  <span class="lb-val" id="lb-val"></span>
+  <span class="lb-go">Results &darr;</span>
+</div>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="wordmark" href="/">David Cvetkovic</a>
+    <ul class="footer-links">
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/case-studies/">Case studies</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/roas-reality-check/" aria-current="page">ROAS Reality Check</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+    <div class="social-row">
+      <a class="social-linkedin" href="https://www.linkedin.com/in/david-cvetkovic007" rel="me noopener" target="_blank"><img src="/img/linkedin-inbug-black.png" alt="David Cvetkovic on LinkedIn"></a>
+      <a class="social-x" href="https://x.com/CvetkovicDavid" rel="me noopener" target="_blank"><img src="/img/x-logo-black.svg" alt="David Cvetkovic on X"></a>
+    </div>
+    <p class="footer-note">&copy; 2026 David Cvetkovic. Meta ads for DTC brands.</p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics (cookieless) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e290ee9acd9e40139a2e76483b6146a0"}'></script>
+<script src="/js/site.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var inputs = ["currency","aov","cogs","ship","fees","fees-fixed","ret","rev30","spend30","other30","fixed30","purch30","metaaov","r30","orders12","repaov","ncpa","tests"];
+
+  var CUR = { USD:"$", EUR:"€", GBP:"£", CAD:"CA$", AUD:"A$" };
+  var sym = "$";
+  // Published online card rates, as of October 2026.
+  var PLATFORMS = {
+    "shopify-basic":    {label:"Shopify Basic",    pct:0.029, fixed:0.30},
+    "shopify-grow":     {label:"Shopify Grow",     pct:0.027, fixed:0.30},
+    "shopify-advanced": {label:"Shopify Advanced", pct:0.025, fixed:0.30},
+    "woo":              {label:"WooPayments / Stripe", pct:0.029, fixed:0.30}
+  };
+
+  // Two ceilings, two different statistical bars (unchanged from v1.6):
+  // SCREEN: a fair kill-or-keep audition costs ~2.5 CPAs of spend (Poisson: a creative matching
+  // account-average performance shows zero purchases after 2.5 CPAs only ~8% of the time).
+  // Below ~1.5 CPAs per creative, even a kill call is guesswork.
+  // CONFIRM: crowning a winner needs ~50 purchases on that creative (two-proportion power math
+  // at 90% confidence / 80% power resolves a ~50% relative gap).
+  var CONFIRM_CONV = 50;
+  var SCREEN_CPAS = 2.5;
+  var STRETCH_CPAS = 1.5;
+  var DAYS = 30.4;
+
+  function money(n, dp){
+    if(dp === undefined) dp = 0;
+    var v = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+    return (n < 0 ? "-" : "") + sym + v;
+  }
+  function signed(n, dp){ return (n > 0 ? "+" : "") + money(n, dp); }
+  function x2(n){ return (Math.round(n*100)/100).toFixed(2); }
+  // Ratios against a 1.00 line never round up across it: 0.998 shows as 0.99, not 1.00.
+  function ratio(n){ return (n < 1 ? Math.floor(n*100)/100 : Math.round(n*100)/100).toFixed(2); }
+  function trim(n){ return String(Math.round(n*100)/100); }
+  function pct(n, dp){ var f = Math.pow(10, dp === undefined ? 0 : dp); return (Math.round(n*100*f)/f) + "%"; }
+  function num(id, fallback){ var v = parseFloat($(id).value); return isFinite(v) ? v : fallback; }
+  function pill(cls, txt){ return "<span class='pill " + cls + "'>" + txt + "</span>"; }
+
+  /* ---------- The math (pure) ---------- */
+  function order(s){
+    var p = s.platform;
+    var cogs = s.cogsUsd !== undefined ? s.cogsUsd : s.aov * s.cogsPct;
+    var kept = s.aov * (1 - s.ret);
+    var fees = s.aov * p.pct + p.fixed;
+    var contrib = kept - cogs - s.ship - fees;
+    var cm = contrib / s.aov;
+    return { aov:s.aov, cogs:cogs, fees:fees, retCost:s.aov - kept, ship:s.ship, contrib:contrib, cm:cm, beRoas: cm > 0 ? 1/cm : NaN, platform:p };
+  }
+  // The same store's cost structure at a different order value (Meta's basket, a repeat order):
+  // product cost and returns scale with the order, shipping stays per order, fees are recharged.
+  function orderAt(o, a){
+    if(!(a > 0) || a === o.aov){ return o; }
+    var cogs = a * (o.cogs / o.aov);
+    var retCost = a * (o.retCost / o.aov);
+    var fees = a * o.platform.pct + o.platform.fixed;
+    var contrib = a - retCost - cogs - o.ship - fees;
+    return { aov:a, cogs:cogs, fees:fees, retCost:retCost, ship:o.ship, contrib:contrib, cm:contrib / a, beRoas: contrib > 0 ? a / contrib : NaN, platform:o.platform };
+  }
+  function business(o, rev30, meta30, other30, fixed30){
+    var spend = meta30 + other30;
+    var mer = spend > 0 ? rev30 / spend : NaN;
+    var orders = rev30 / o.aov;
+    var spendPO = orders > 0 ? spend / orders : 0;
+    var afterAds = rev30 * o.cm - spend;
+    return { spend:spend, mer:mer, orders:orders, spendPO:spendPO, profitPO:o.contrib - spendPO,
+             afterAds:afterAds, afterFixed:afterAds - fixed30, fixed:fixed30 };
+  }
+  function meta(o, meta30, purch30, rev30){
+    var cpa = purch30 > 0 ? meta30 / purch30 : NaN;
+    return { cpa:cpa, first:o.contrib - cpa, share: rev30 > 0 ? purch30 * o.aov / rev30 : NaN,
+             month:(o.contrib - cpa) * purch30 };
+  }
+
+  var lb = { s1:"", s2:"", s3:"", s4:"", mode:null };
+
+  function calc(){
+    sym = CUR[$("currency").value] || "$";
+    var isUsd = $("currency").value === "USD";
+    $("vat-note").hidden = isUsd;
+    var isCustom = $("platform").value === "custom";
+    $("platform-hint").textContent = isCustom
+      ? "Everything you pay to take an order: processor, platform and any BNPL or subscription app, as a share plus a fixed amount per order."
+      : isUsd ? "Published online card rates, as of October 2026."
+      : "Published US online card rates, as of October 2026. Selling outside the US? Pick Custom rate and enter your local rate.";
+    Array.prototype.forEach.call(document.querySelectorAll(".cur"), function(el){ el.textContent = sym; });
+
+    /* ---------- Section 1: one order ---------- */
+    var aov = Math.max(num("aov",0), 0.01);
+    var cogsIsUsd = $("cogs-usd").classList.contains("on");
+    var platform = PLATFORMS[$("platform").value] || { label:"custom rate", pct: Math.min(Math.max(num("fees",0),0),20)/100, fixed: Math.min(Math.max(num("fees-fixed",0),0),5), custom:true };
+    var s1 = { aov:aov, ship:Math.max(num("ship",0),0), platform:platform, ret:Math.min(Math.max(num("ret",0),0),60)/100 };
+    if(cogsIsUsd){ s1.cogsUsd = Math.max(num("cogs",0),0); } else { s1.cogsPct = Math.min(Math.max(num("cogs",0),0),95)/100; }
+    var o = order(s1);
+
+    $("t-contrib").textContent = money(o.contrib,2);
+    $("t-cm").textContent = pct(o.cm,1);
+    $("t-be").textContent = isFinite(o.beRoas) ? x2(o.beRoas) : "n/a";
+    $("t-becpa").textContent = o.contrib > 0 ? money(o.contrib,2) : "n/a";
+    $("s1-line").innerHTML = o.contrib > 0
+      ? "Every order you sell keeps <strong class='mono'>" + money(o.contrib,2) + "</strong> to pay for the ads that brought it. Spend more than that per order and the order loses money. That number is the yardstick for both views below."
+      : "Each order costs more to make, ship and process than it brings in. No ad spend can be profitable at these numbers; the fix is price, cost or the offer.";
+
+    $("po-table").innerHTML =
+      "<div class='po-row'><span>Average order, after discounts</span><span class='v'>" + money(o.aov,2) + "</span></div>" +
+      "<div class='po-row'><span>Product cost</span><span class='v'>-" + money(o.cogs,2) + "</span></div>" +
+      "<div class='po-row'><span>Shipping and fulfillment</span><span class='v'>-" + money(o.ship,2) + "</span></div>" +
+      "<div class='po-row'><span>Processing fees</span><span class='v'>-" + money(o.fees,2) + "</span></div>" +
+      (o.retCost > 0 ? "<div class='po-row'><span>Returns, averaged per order</span><span class='v'>-" + money(o.retCost,2) + "</span></div>" : "") +
+      "<div class='po-row'><span>Kept per order, before ads</span><span class='v'>" + money(o.contrib,2) + "</span></div>";
+
+    var wf = [
+      {label:"Product",  v:o.cogs/o.aov*100,    c:"var(--tile-4)"},
+      {label:"Shipping", v:o.ship/o.aov*100,    c:"var(--tile-3)"},
+      {label:"Fees",     v:o.fees/o.aov*100,    c:"var(--tile-2)"},
+      {label:"Returns",  v:o.retCost/o.aov*100, c:"var(--hairline)"},
+      {label:"Left for ads and profit", v:o.cm*100, c: o.cm >= 0 ? "var(--accent)" : "var(--ink)"}
+    ];
+    var shown = wf.reduce(function(s,d){ return s + Math.max(d.v,0); }, 0);
+    $("wf-bar").innerHTML = wf.map(function(d){
+      return d.v > 0.2 ? "<div class='wf-seg' style='width:" + (Math.max(d.v,0)/shown*100) + "%;background:" + d.c + "'></div>" : "";
+    }).join("");
+    $("wf-legend").innerHTML = wf.map(function(d){
+      return "<span class='wf-key'><i style='background:" + d.c + "'></i>" + d.label + " <b>" + pct(d.v/100,1) + "</b></span>";
+    }).join("");
+
+    $("how1").innerHTML =
+      "<p>Everything below uses your numbers as typed. Change an input and this rewrites.</p>" +
+      "<div class='frm'>" +
+      "Average order, after discounts = " + money(o.aov,2) + "\n" +
+      "Kept after refunds             = " + money(o.aov,2) + " x (1 - " + pct(s1.ret,1) + " returns) = " + money(o.aov - o.retCost,2) + "\n" +
+      "Processing fee per order       = " + pct(platform.pct,1) + " x " + money(o.aov,2) + (platform.fixed > 0 ? " + " + money(platform.fixed,2) : "") + " = " + money(o.fees,2) + "  (" + platform.label + ")\n" +
+      "Product cost per order         = " + (cogsIsUsd ? money(o.cogs,2) + "  (entered as an amount)" : pct(s1.cogsPct,1) + " x " + money(o.aov,2) + " = " + money(o.cogs,2)) + "\n" +
+      "Kept per order, before ads     = " + money(o.aov - o.retCost,2) + " - " + money(o.cogs,2) + " - " + money(o.ship,2) + " - " + money(o.fees,2) + " = " + money(o.contrib,2) + "\n" +
+      "Contribution margin            = " + money(o.contrib,2) + " / " + money(o.aov,2) + " = " + pct(o.cm,1) + "\n" +
+      "Break-even ROAS                = 1 / " + pct(o.cm,1) + " = " + (isFinite(o.beRoas) ? x2(o.beRoas) : "n/a") + "\n" +
+      "Break-even CPA                 = the amount kept per order = " + (o.contrib > 0 ? money(o.contrib,2) : "n/a") +
+      "</div>" +
+      "<p class='asm'>Assumptions, stated so you can disagree with them</p>" +
+      "<ul>" +
+      "<li>Your average order is after discounts and before tax. If it includes VAT or sales tax, strip it first or your margin will read better than it is.</li>" +
+      "<li>Returned orders refund the price; product and shipping costs on returned units are treated as not recovered. Conservative on purpose.</li>" +
+      "<li>" + (platform.custom
+        ? "Processing uses your custom rate, charged on the order and not refunded on returns."
+        : "Processing uses " + platform.label + "'s published online card rate as of October 2026 (" + pct(platform.pct,1) + " + " + Math.round(platform.fixed*100) + "&cent; per transaction), not refunded on returns. International cards and currency conversion add roughly 1 to 1.5% on top.") + "</li>" +
+      "<li>Fixed costs (team, tools, rent) are not in this number. Section 2 takes them if you want them in.</li>" +
+      "<li>This is one order. Section 3 adds repeat orders.</li>" +
+      "</ul>";
+
+    /* ---------- Section 2: the store, and Meta (as approved) ---------- */
+    var rev30   = Math.max(num("rev30",0),0);
+    var meta30  = Math.max(num("spend30",0),0);
+    var other30 = Math.max(num("other30",0),0);
+    var fixed30 = Math.max(num("fixed30",0),0);
+    var purch30 = Math.max(num("purch30",0),0);
+    var hasFixed = fixed30 > 0;
+
+    var metaAovIn = num("metaaov", NaN);
+    var hasMetaAov = isFinite(metaAovIn) && metaAovIn > 0;
+    var oM = hasMetaAov ? orderAt(o, metaAovIn) : o;   // what one Meta order keeps
+    var b = business(o, rev30, meta30, other30, fixed30);
+    var m = meta(oM, meta30, purch30, rev30);
+
+    var bizNum = hasFixed ? b.afterFixed : b.afterAds;
+    var bizPays = o.contrib > 0 && isFinite(b.mer) && bizNum >= 0;
+    $("biz-verdict").innerHTML = !isFinite(b.mer) ? "" : pill(bizPays ? "pays" : "loses", bizPays ? "The store makes money" : "The store loses money");
+    $("biz-big").textContent = isFinite(b.mer) ? signed(bizNum) : "-";
+    $("biz-big").className = "big" + (bizNum >= 0 && isFinite(b.mer) ? " pos" : "");
+    $("biz-big-sub").textContent = hasFixed ? "a month, after ad spend and fixed costs" : "a month, after ad spend (before fixed costs)";
+    $("biz-mer").textContent = isFinite(b.mer) ? x2(b.mer) : "-";
+    $("biz-mer-vs").textContent = "Break-even " + (isFinite(o.beRoas) ? x2(o.beRoas) : "n/a");
+    $("biz-po").textContent = isFinite(b.mer) ? signed(b.profitPO,2) : "-";
+    $("biz-po-vs").textContent = "Ad spend " + money(b.spendPO,2) + " of " + money(o.contrib,2);
+
+    var bm;
+    if(!isFinite(b.mer) || rev30 <= 0){
+      bm = "Enter your store revenue and Meta spend for the same 30 days.";
+    } else if(o.contrib <= 0){
+      bm = "Each order loses money before any ad spend. The fix is price, cost or the offer, not ads.";
+    } else if(b.spendPO > o.contrib){
+      bm = "To break even, ad spend per order has to fall from <strong>" + money(b.spendPO,2) + "</strong> to <strong>" + money(o.contrib,2) + "</strong> (-" + pct(1 - o.contrib/b.spendPO) + "), or each order has to keep <strong>" + money(b.spendPO - o.contrib,2) + "</strong> more.";
+    } else if(hasFixed && b.afterFixed < 0){
+      bm = "Ad spend is covered; fixed costs are not. The month is <strong>" + money(-b.afterFixed) + "</strong> short, about <strong>" + Math.ceil(-b.afterFixed / b.profitPO).toLocaleString("en-US") + "</strong> more orders, if ad cost per order holds, which it rarely does as you scale.";
+    } else {
+      bm = "Ad spend per order could rise from <strong>" + money(b.spendPO,2) + "</strong> to <strong>" + money(o.contrib,2) + "</strong> before an average order stops paying for itself.";
+    }
+    $("biz-move").innerHTML = bm;
+
+    var hasMeta = isFinite(m.cpa) && purch30 > 0 && meta30 > 0;
+    // The verdict follows the new-customer CPA when one is entered (section 3). Without it, a loss on
+    // Meta's CPA shows as it reads (the true new-customer cost is higher), but a "pays" is only an estimate.
+    var ncpaIn = num("ncpa", NaN);
+    var hasNcpa = isFinite(ncpaIn) && ncpaIn > 0;
+    var effCac = hasNcpa ? ncpaIn : m.cpa;
+    var effFirst = oM.contrib - effCac;
+    var metaLoses = hasMeta && (oM.contrib <= 0 || effFirst < 0);
+    var metaEst = hasMeta && !metaLoses && !hasNcpa;
+    var metaPays = hasMeta && !metaLoses;
+    $("meta-verdict").innerHTML = !hasMeta ? "" : metaLoses
+      ? pill("loses", hasNcpa && m.first >= 0 ? "Loses on new customers" : "Loses on the first order")
+      : metaEst ? pill("est", "Pays on Meta's count") : pill("pays", "Pays on the first order");
+    $("meta-big").textContent = hasMeta ? signed(m.first,2) : "-";
+    $("meta-big").className = "big" + (hasMeta && m.first >= 0 ? " pos" : "");
+    $("meta-big-sub").textContent = "per Meta purchase, first order, after its ad cost";
+    $("meta-cpa").textContent = hasMeta ? money(m.cpa,2) : "-";
+    $("meta-cpa-vs").textContent = "Break-even CPA " + money(oM.contrib,2) + (hasMetaAov ? " (on a " + money(oM.aov,2) + " order)" : "");
+    $("meta-share").textContent = hasMeta && isFinite(m.share) ? pct(m.share) : "-";
+
+    var mm;
+    if(!hasMeta){
+      mm = "Enter your Meta purchases for the same 30 days.";
+    } else if(oM.contrib <= 0){
+      mm = "Each order loses money before any ad spend, so no CPA can pay.";
+    } else if(effCac > oM.contrib){
+      mm = "To pay on the first order, " + (hasNcpa ? "your new-customer CPA" : "CPA") + " has to fall from <strong>" + money(effCac,2) + "</strong> to <strong>" + money(oM.contrib,2) + "</strong> (-" + pct(1 - oM.contrib/effCac) + "), or each order has to keep <strong>" + money(effCac - oM.contrib,2) + "</strong> more. Section 3 checks whether repeat orders close the gap.";
+    } else {
+      mm = (hasNcpa ? "Your new-customer CPA" : "CPA") + " could rise from <strong>" + money(effCac,2) + "</strong> to <strong>" + money(oM.contrib,2) + "</strong> before a first order stops paying.";
+    }
+    if(hasMeta && hasNcpa){ mm += " Judged on your new-customer CPA from section 3."; }
+    else if(metaEst){ mm += " Meta's count includes returning buyers, so check it with your new-customer CPA in section 3."; }
+    $("meta-move").innerHTML = mm;
+
+    // Low-volume CPA is noisy: show its plausible range (purchase counts carry noise of about the square root of their size).
+    if(hasMeta && purch30 < 100){
+      var sd = 1.96 * Math.sqrt(purch30);
+      $("meta-range").innerHTML = purch30 - sd > 0
+        ? "At " + Math.round(purch30) + " purchases, your true CPA could plausibly sit anywhere from <strong>" + money(meta30 / (purch30 + sd)) + "</strong> to <strong>" + money(meta30 / (purch30 - sd)) + "</strong>. Treat a verdict inside that range as unsettled."
+        : "At " + Math.round(purch30) + " purchases there is too little to read a CPA from. Treat this verdict as a guess.";
+      $("meta-range").hidden = false;
+    } else { $("meta-range").hidden = true; }
+    var bigMetaAov = hasMetaAov && metaAovIn > 1.25 * o.aov;
+    $("meta-check").hidden = !bigMetaAov;
+    $("meta-check").textContent = bigMetaAov ? "Meta's average order is " + pct(metaAovIn / o.aov - 1) + " above your store's. Check that it leaves out shipping and tax and uses the same currency before you trust this side." : "";
+
+    var warn = hasMeta && isFinite(m.share) && m.share > 1;
+    var gl;
+    if(!isFinite(b.mer) || !hasMeta){
+      gl = "Fill in both sides to see where the store and Meta disagree.";
+    } else if(o.contrib <= 0){
+      gl = "Neither can pay. Each order loses money before ads, so fix the order first: price, bundle or costs.";
+    } else if(bizPays && metaPays){
+      gl = "Both pay. The store makes money and so does each Meta purchase. The next question is what the next dollar of spend buys, not the average one." + (metaEst ? " Meta's side is on its own count; your new-customer CPA in section 3 settles it." : "");
+    } else if(bizPays && !metaPays){
+      gl = "Your store makes money on customers Meta isn't buying: repeat buyers, organic and other channels. Each " + (hasNcpa ? "new customer" : "Meta purchase") + " costs <strong>" + money(-effFirst,2) + "</strong> more than its first order keeps. Either Meta is losing money, or it undercounts what it drives. To find out, pull Meta spend down for two weeks and watch new-customer orders (and your Amazon or retail orders, if you sell there), not revenue, since repeat buyers keep revenue up either way. If they hold, Meta was losing money. If your customers take more than a week to buy after the click, wait that much longer before you read it.";
+    } else if(!bizPays && metaPays){
+      if(warn){
+        gl = "Meta's purchases pay but the store doesn't, which only adds up if Meta claims orders the store never had. Check the tracking note below before trusting either side.";
+      } else if(hasFixed && b.afterAds >= 0){
+        gl = "Each Meta purchase pays for itself and the store covers its ad spend, but not its fixed costs. That is a volume or price problem, not an ads problem.";
+      } else {
+        gl = "Meta's purchases pay, but total ad spend doesn't: your other paid channels cost more than the orders they bring.";
+      }
+    } else if(b.spendPO <= o.contrib){
+      gl = "Two separate gaps. The store covers its ad spend but not its fixed costs: that takes more orders or a higher price. And each " + (hasNcpa ? "new customer" : "Meta purchase") + " costs <strong>" + money(-effFirst,2) + "</strong> more than it keeps: that takes " + (hasNcpa ? "new-customer CPA" : "CPA") + " down from <strong>" + money(effCac,2) + "</strong> to <strong>" + money(oM.contrib,2) + "</strong>.";
+    } else {
+      gl = "Neither pays. Each order keeps <strong>" + money(o.contrib,2) + "</strong>, but the store spends <strong>" + money(b.spendPO,2) + "</strong> per order on ads and " + (hasNcpa ? "a new customer costs <strong>" + money(effCac,2) + "</strong>." : "Meta pays <strong>" + money(m.cpa,2) + "</strong> per purchase.") + " Two levers close it: cheaper customers (better creative, page and offer bring CPA down) or more kept per order (price, bundles, returns, costs).";
+    }
+    $("gap-line").innerHTML = gl;
+    $("gap-warn").hidden = !warn;
+    $("gap-warn").textContent = warn ? "Meta claims more revenue than your store took in (" + pct(m.share) + "). Check that every field uses one currency and the same 30 days." : "";
+
+    $("how2").innerHTML =
+      "<p>Your numbers, live:</p>" +
+      "<div class='frm'>" +
+      "Kept per order           = " + money(o.contrib,2) + "  (section 1)\n" +
+      "Orders, last 30 days     = " + money(rev30) + " / " + money(o.aov,2) + " AOV = " + Math.round(b.orders).toLocaleString("en-US") + "\n" +
+      "MER                      = " + money(rev30) + " / " + money(b.spend) + " ad spend = " + (isFinite(b.mer) ? x2(b.mer) : "n/a") + "\n" +
+      "Store, per month         = " + money(rev30) + " x " + pct(o.cm,1) + " - " + money(b.spend) + (hasFixed ? " - " + money(fixed30) + " fixed" : "") + " = " + signed(bizNum) + "\n" +
+      "Meta CPA                 = " + money(meta30) + " / " + Math.round(purch30).toLocaleString("en-US") + " purchases = " + (hasMeta ? money(m.cpa,2) : "n/a") + "\n" +
+      (hasMetaAov ? "Kept per Meta order      = " + money(oM.aov,2) + " order, same cost structure = " + money(oM.contrib,2) + "\n" : "") +
+      "Per Meta purchase        = " + money(oM.contrib,2) + " - " + (hasMeta ? money(m.cpa,2) : "n/a") + " = " + (hasMeta ? signed(m.first,2) : "n/a") + "\n" +
+      "Meta's share of revenue  = " + Math.round(purch30).toLocaleString("en-US") + " x " + money(oM.aov,2) + " / " + money(rev30) + " = " + (hasMeta && isFinite(m.share) ? pct(m.share,1) : "n/a") +
+      "</div>" +
+      "<ul>" +
+      "<li>The store's view counts every order: repeat buyers, organic, email and other channels. That is why MER can look healthy while Meta's own purchases lose money.</li>" +
+      "<li>Meta's purchases include some returning customers, so the cost of a truly new customer is usually a little higher than Meta's CPA.</li>" +
+      "<li>Meta can also undercount what it drives (people who saw an ad and bought later). The two-week spend test in the gap line is how you find out which way your account leans.</li>" +
+      "<li>Store revenue is before refunds, because section 1 already takes returns out of each order. Entering a figure that is already after refunds counts them twice.</li>" +
+      "<li>Meta's share of revenue uses " + (hasMetaAov ? "Meta's average order" : "your store's average order") + ", so treat it as approximate." + (hasMetaAov ? " At a different order value, product cost and returns scale with the order; shipping stays per order. If Meta's order is smaller because of a first-order discount rather than fewer items, the true figure is a little worse." : "") + "</li>" +
+      "<li>All figures assume one currency and tax-exclusive amounts.</li>" +
+      "</ul>";
+
+    /* ---------- Section 3: payback ---------- */
+    var hasCac = hasNcpa || hasMeta;
+    var cac = hasNcpa ? ncpaIn : m.cpa;
+    var contrib = o.contrib;
+    var repAovIn = num("repaov", NaN);
+    var hasRepAov = isFinite(repAovIn) && repAovIn > 0;
+    var oR = hasRepAov ? orderAt(o, repAovIn) : o;
+    var cFirst = oM.contrib;                 // the first order is a Meta order
+    var cRep = oR.contrib;                   // what each repeat order keeps
+    var r30 = Math.min(Math.max(num("r30",0),0),100)/100;
+    var o12 = Math.max(num("orders12",1),1);
+    var rep12 = o12 - 1;                     // repeat orders per customer in 12 months
+    var rep30 = Math.min(r30, rep12);        // 30-day reorders can't exceed the year's repeats
+    var cash30 = cFirst + cRep * rep30;
+    var ltgp = cFirst + cRep * rep12;
+    var r30x = cash30 / cac, rLtv = ltgp / cac;
+    var pbOk = hasCac && (cFirst > 0 || cRep > 0);
+    var pbTag, pbCls, pbMonth = null;
+    if(cFirst <= 0 && cRep <= 0){
+      pbTag = "No payback"; pbCls = "loses";
+    } else if(cFirst >= cac){
+      pbTag = "Paid back on the first order"; pbCls = "pays";
+    } else if(cash30 >= cac){
+      pbTag = "Paid back inside 30 days"; pbCls = "pays";
+    } else if(ltgp >= cac){
+      var perMonth = cRep * (rep12 - rep30) / 11;   // later repeats spread evenly over months 2-12
+      pbMonth = Math.min(12, 1 + Math.ceil((cac - cash30) / perMonth));
+      pbTag = "Paid back in about month " + pbMonth; pbCls = "est";
+    } else {
+      pbTag = "Not paid back inside 12 months"; pbCls = "loses";
+    }
+    var pbMsg;
+    if(!hasCac){
+      pbMsg = "Enter your Meta purchases in section 2, or a new-customer CPA above, to see what a customer costs.";
+    } else if(cFirst <= 0 && cRep <= 0){
+      pbMsg = "Every order loses money before ads, so no customer can pay you back. Fix section 1 first.";
+    } else if(pbCls === "pays"){
+      pbMsg = "This is the standard to hold: customers who pay back inside 30 days fund the next customers, so growth can pay for itself.";
+    } else if(pbCls === "est"){
+      pbMsg = "Each customer pays back, but slowly, so growth needs cash up front: you carry about " + (pbMonth - 1) + " month" + (pbMonth - 1 === 1 ? "" : "s") + " of acquisition cost on every new group of customers. Price, bundles, the first-order offer and repeat purchase are the levers that pull this forward.";
+    } else {
+      pbMsg = "A year of repeat orders doesn't cover what the customer cost. Scaling spend here scales the loss; the fix is the model (price, offer, repeat purchase), not the ads.";
+    }
+    // A green verdict on Meta's CPA is only an estimate (Meta counts some returning buyers, so the true
+    // new-customer cost is higher). Red and amber show as they read; green waits for a real new-customer CPA.
+    var pbEst = hasCac && !hasNcpa && pbCls === "pays";
+    if(pbEst){
+      pbMsg = "On Meta's CPA, which counts some returning buyers, this reads as: " + pbTag.toLowerCase() + ". Enter your new-customer CPA above for the real verdict.";
+      pbTag = "Estimate"; pbCls = "est";
+    }
+    $("pb-readout").textContent = hasCac ? "CAC " + money(cac,2) + " · " + (hasNcpa ? "your new-customer CPA" : "Meta's CPA from section 2") : "CAC needed";
+    $("pb-verdict").innerHTML = hasCac ? pill(pbCls, pbTag) : "";
+    $("pb-30d").textContent = pbOk ? ratio(r30x) : "-";
+    $("pb-ltv").textContent = pbOk ? ratio(rLtv) + " : 1" : "-";
+    $("pb-msg").innerHTML = pbMsg;
+
+    var pm = "";
+    if(pbOk){
+      pm = "Each new customer costs about <strong>" + money(cac,2) + "</strong> and returns <strong>" + money(cash30,2) + "</strong> in 30 days and <strong>" + money(ltgp,2) + "</strong> over 12 months. ";
+      if(cash30 < cac){
+        // Rounded up, so the figure shown is enough. A reorder target above 50% isn't a realistic lever, so it is left out.
+        var needR30 = cRep > 0 ? Math.ceil((cac - cFirst) / cRep * 100) / 100 : Infinity;
+        pm += "To pay back inside 30 days, CPA has to fall to <strong>" + money(cash30,2) + "</strong>" +
+          (needR30 <= 0.5 ? ", or <strong>" + pct(needR30) + "</strong> of new customers have to reorder within 30 days (now " + pct(r30) + ")" +
+            (needR30 > rep12 && ltgp >= cac ? ", which also means at least <strong>" + (1 + needR30).toFixed(2) + "</strong> orders per customer a year" : "") : "") + ". ";
+      }
+      if(ltgp < cac){
+        pm += cRep > 0
+          ? "Inside 12 months it takes <strong>" + (1 + Math.ceil((cac - cFirst) / cRep * 100) / 100).toFixed(2) + "</strong> orders per customer (now " + trim(o12) + "). "
+          : "Repeat orders keep nothing at this order value, so only a lower CPA or a bigger first order closes it. ";
+      }
+      pm += "A common DTC benchmark for 12-month LTGP:CAC is 2.5 to 4:1.";
+    }
+    $("pb-move").innerHTML = pm;
+
+    $("how3").innerHTML =
+      "<p>Your numbers, live:</p>" +
+      "<div class='frm'>" +
+      "CAC                    = " + (hasNcpa ? money(cac,2) + "  (your new-customer CPA)" : hasMeta ? money(meta30) + " / " + Math.round(purch30).toLocaleString("en-US") + " Meta purchases = " + money(cac,2) + "  (section 2)" : "n/a") + "\n" +
+      "Kept on the first order = " + money(cFirst,2) + "  (" + (hasMetaAov ? "a " + money(oM.aov,2) + " Meta order" : "section 1") + ")\n" +
+      "Kept per repeat order   = " + money(cRep,2) + "  (" + (hasRepAov ? "a " + money(oR.aov,2) + " repeat order" : "section 1") + ")\n" +
+      "30-day cash             = " + money(cFirst,2) + " + " + money(cRep,2) + " x " + pct(rep30,1) + " reorder = " + money(cash30,2) + "\n" +
+      "30-day cash : CAC       = " + (pbOk ? money(cash30,2) + " / " + money(cac,2) + " = " + ratio(r30x) : "n/a") + "\n" +
+      "12-month LTGP           = " + money(cFirst,2) + " + " + money(cRep,2) + " x " + rep12.toFixed(2) + " repeat orders = " + money(ltgp,2) + "\n" +
+      "LTGP : CAC              = " + (pbOk ? money(ltgp,2) + " / " + money(cac,2) + " = " + ratio(rLtv) + " : 1" : "n/a") +
+      "</div>" +
+      "<p class='asm'>Assumptions, stated so you can disagree with them</p>" +
+      "<ul>" +
+      "<li>Meta's CPA counts some returning buyers, so a truly new customer usually costs a little more. That is why a pays-back verdict waits for your new-customer CPA, while a slow or no-payback verdict shows straight away.</li>" +
+      "<li>Repeat orders are valued at " + (hasRepAov ? "your repeat order value" : "your average order from section 1") + ". If repeat buyers spend less than that, your numbers are worse than this; if they spend more, better. At a different order value, product cost and returns scale with the order and shipping stays per order.</li>" +
+      "<li>Reorders after day 30 are spread evenly over months 2 to 12 to estimate the payback month. Real repeat curves are usually front-loaded, so this tends to read late.</li>" +
+      "<li>LTGP here is 12 months of gross profit, not a full lifetime, and it uses what each order keeps, not revenue. Revenue-based LTV makes every customer look better than they are.</li>" +
+      "<li>Fixed costs are not in this number. A customer who pays back their CAC still has to help cover them.</li>" +
+      "</ul>";
+
+    /* ---------- Section 4: the Coin-Flip Test (capacity math unchanged from v1.6) ---------- */
+    // Inputs now come from section 2: daily budget = 30-day Meta spend / 30.4;
+    // weekly purchases = 30-day Meta purchases / 30.4 x 7; blended ROAS = store revenue / Meta spend.
+    var budget = meta30 / DAYS;
+    var tests = Math.max(Math.round(num("tests",0)),0);
+    var netAOV = o.aov;
+    var roas = meta30 > 0 && rev30 > 0 ? rev30 / meta30 : 0.01;
+    var cpa = netAOV / roas;                 // spend per order at current blended ROAS
+    var derivedWeekly = cpa > 0 ? (budget * 7) / cpa : 0;
+    var attr = purch30 > 0 ? purch30 / DAYS * 7 : NaN;
+    var hasAttr = isFinite(attr) && attr > 0;
+    var weeklyConv = hasAttr ? attr : derivedWeekly;
+    var cpaShown = hasAttr ? (budget * 7) / attr : cpa;
+    var screenCeil = Math.floor(weeklyConv / SCREEN_CPAS);
+    var confirmCeil = Math.floor(weeklyConv / CONFIRM_CONV);
+    // Spend each creative gets, measured in CPAs, if the week's budget spreads across the tests.
+    var cpasPerCreative = tests > 0 ? weeklyConv / tests : weeklyConv;
+
+    $("conv-readout").textContent = "~" + Math.round(weeklyConv) + " purchases a week at ~" + money(cpaShown) + " per order" +
+      (hasAttr ? " · from your Meta purchases" : " · estimated from store revenue over Meta spend");
+    var screenStr = screenCeil.toLocaleString("en-US");
+    $("screen-cap").textContent = "~" + screenStr + "/wk";
+    $("confirm-cap").textContent = confirmCeil >= 1 ? "~" + confirmCeil.toLocaleString("en-US") + "/wk" : "<1/wk";
+
+    var confirmLine = confirmCeil >= 1
+      ? "your budget confirms about <strong>" + confirmCeil + "</strong> winner" + (confirmCeil===1?"":"s") + " a week at ~" + CONFIRM_CONV + " purchases each. Crown nothing off a screen."
+      : (weeklyConv > 0
+        ? "your budget can't fully confirm a winner inside a week. Even with your whole budget behind it, a survivor needs about <strong>" + Math.ceil(CONFIRM_CONV / weeklyConv) + "</strong> weeks to reach ~" + CONFIRM_CONV + " purchases, longer while other ads share the spend. Crown and scale it only after that."
+        : "your budget can't confirm a winner yet: there are no purchases to read.");
+
+    var vTag, vP1, vP2, vClass, bandId;
+
+    if(tests === 0){
+      vTag = "No tests running"; vClass = "est"; bandId = "band-warn";
+      vP1 = "You're not launching new creatives, so nothing is being screened at all. Your budget could give a fair audition to up to <strong>" + screenCeil + "</strong> creative" + (screenCeil===1?"":"s") + " a week.";
+      vP2 = "Fatigue is the cost of not testing: today's winner decays whether or not its replacement exists.";
+    } else if(cpasPerCreative >= SCREEN_CPAS){
+      vTag = "Room to screen"; vClass = "pays"; bandId = "band-good";
+      vP1 = "Your spend generates about <strong>" + Math.round(weeklyConv).toLocaleString("en-US") + "</strong> purchases a week. Testing <strong>" + tests + "</strong> new creative" + (tests===1?"":"s") + " gives each one a fair audition (about <strong>" + (Math.round(cpasPerCreative*10)/10).toLocaleString("en-US") + "</strong> CPAs of spend to prove itself). You have room to screen up to <strong>" + screenStr + "</strong> a week, and volume is how outliers get found.";
+      vP2 = "The line to hold: screening is not confirming. A screen tells you what to kill; " + confirmLine;
+    } else if(cpasPerCreative >= STRETCH_CPAS){
+      vTag = "Stretched"; vClass = "est"; bandId = "band-warn";
+      vP1 = "Your spend generates about <strong>" + Math.round(weeklyConv) + "</strong> purchases a week. Across <strong>" + tests + "</strong> new creatives, each gets about <strong>" + (Math.round(cpasPerCreative*10)/10) + "</strong> CPAs of spend. Below ~" + SCREEN_CPAS + ", an audition can't reliably prove a creative dead, so even your kill calls start guessing.";
+      vP2 = "Your budget screens about <strong>" + screenCeil + "</strong> creative" + (screenCeil===1?"":"s") + " a week fairly. Trim toward that number or raise test budget. And " + confirmLine;
+    } else {
+      vTag = "Over capacity"; vClass = "loses"; bandId = "band-bad";
+      var unfinished = tests > 0 ? budget * 30.4 * Math.max(tests - screenCeil, 0) / tests : 0;
+      vP1 = "Your spend generates about <strong>" + Math.round(weeklyConv) + "</strong> purchases a week. Split across <strong>" + tests + "</strong> new creatives, each gets about <strong>" + (Math.round(cpasPerCreative*10)/10) + "</strong> CPAs of spend. At that level most creatives can't even prove they're dead, let alone win.";
+      vP2 = screenCeil >= 1
+        ? "Your budget gives a fair audition to about <strong>" + screenCeil + "</strong> a week. If spend spreads evenly across your current " + tests + ", roughly <strong>" + money(unfinished) + "</strong>/month goes to auditions that can't finish. Fewer, fairer auditions beat more, unfinished ones. And " + confirmLine
+        : (weeklyConv > 0
+          ? "At your volume, even one creative a week can't get a fair audition. Run one at a time, give it about <strong>" + Math.ceil(SCREEN_CPAS / weeklyConv) + "</strong> weeks to collect ~" + SCREEN_CPAS + " CPAs of spend before you judge it, and judge only large gaps."
+          : "At your volume there are no purchases to judge a creative on yet. Run one at a time and judge only large gaps.");
+    }
+
+    ["band-good","band-warn","band-bad"].forEach(function(id){ $(id).className = "band"; });
+    $(bandId).className = "band " + (bandId === "band-good" ? "on-good" : bandId === "band-warn" ? "on-warn" : "on-bad");
+    $("v-tag").innerHTML = pill(vClass, vTag);
+    $("v-p1").innerHTML = vP1;
+    $("v-p2").innerHTML = vP2;
+
+    // Stage-aware context line: the math is universal, the constraint it points at is not.
+    var monthly = budget * 30.4;
+    var tierMsg;
+    if(monthly < 3000){
+      tierMsg = "Under ~" + sym + "3k/mo the constraint is usually one winning ad and a working offer, not testing volume. Use section 1 to protect margin, and test one big swing at a time.";
+    } else if(monthly < 15000){
+      tierMsg = "You're entering the range where structured testing starts to compound. Build the screening habit now, before scale makes every lesson more expensive.";
+    } else if(monthly <= 50000){
+      tierMsg = "You're spending in the range where a testing system compounds fastest. Wins at this volume stack week over week.";
+    } else if(monthly <= 200000){
+      tierMsg = "At this volume, capacity stops being the ceiling and learning velocity becomes it. The bottleneck moves from reading tests to making each test teach the next one.";
+    } else {
+      tierMsg = "At your scale the capacity math is a floor, not a ceiling. Delivery fragmentation, incrementality and creative ops dominate; the question is whether your team compounds what it reads.";
+    }
+    $("icp-note").textContent = tierMsg;
+
+    // When the economics lose money, say so beside the capacity read (the capacity math itself is unchanged).
+    var econ = "", hideTier = false;
+    if(isFinite(b.mer) && !bizPays && b.afterAds >= 0 && hasMeta && oM.contrib > 0){
+      econ = "The store covers its ad spend but not its fixed costs right now, so judge every screen against your break-even CPA of " + money(oM.contrib,2) + ". Winners that beat it are what add profitable orders.";
+    } else if(isFinite(b.mer) && !bizPays){
+      econ = "The store loses money right now (section 2), so testing capacity isn't your constraint; the economics are. More tests won't fix a cost per customer the orders can't carry.";
+      hideTier = true;
+    } else if(hasMeta && !metaPays){
+      econ = "Meta's purchases lose money on the first order right now, so judge every screen against your break-even CPA of " + money(oM.contrib,2) + ", not against your other ads.";
+    }
+    $("cf-econ").hidden = !econ;
+    $("icp-note").hidden = hideTier;
+    $("cf-econ").textContent = econ;
+
+    $("how4").innerHTML =
+      "<p>Your numbers, live:</p>" +
+      "<div class='frm'>" +
+      "Daily Meta budget           = " + money(meta30) + " / " + DAYS + " days = " + money(budget,2) + "\n" + (hasAttr
+        ? "Purchases per week          = " + Math.round(purch30).toLocaleString("en-US") + " / " + DAYS + " x 7 = " + (Math.round(attr*10)/10) + "  (your Meta purchases)\nSpend per order             = " + money(budget,2) + "/day x 7 / " + (Math.round(attr*10)/10) + " = " + money(cpaShown,2) + "\n"
+        : "Spend per order (blended)   = " + money(netAOV,2) + " / " + x2(roas) + " = " + money(cpa,2) + "\nPurchases per week          = " + money(budget,2) + "/day x 7 / " + money(cpa,2) + " = ~" + Math.round(weeklyConv) + "  (estimated)\n") +
+      "Screening capacity          = " + Math.round(weeklyConv) + " / " + SCREEN_CPAS + " CPAs per audition = ~" + screenCeil + " creatives/week\n" +
+      "Confirmation capacity       = " + Math.round(weeklyConv) + " / " + CONFIRM_CONV + " purchases per winner = " + (confirmCeil >= 1 ? "~" + confirmCeil + "/week" : "<1/week") +
+      (tests > 0 ? "\nYour cadence                = " + tests + " creatives -> ~" + (Math.round(cpasPerCreative*10)/10) + " CPAs of spend each" : "") + "</div>" +
+      "<p>Why " + SCREEN_CPAS + " CPAs and " + CONFIRM_CONV + " purchases: screening and confirming answer different questions. A fair kill-or-keep audition costs about " + SCREEN_CPAS + " CPAs of spend, because a creative performing at your account average shows zero purchases after that much spend only ~8% of the time, so zero sales by then is a defensible kill. Crowning a winner is stricter: purchase counts carry noise of roughly the square root of their size, and standard power math (two-proportion comparison at 90% confidence, 80% power) needs about 50 purchases on a creative before a ~50% performance gap reliably separates from luck. Calling a winner off a handful of purchases is a coin flip with extra steps.</p>" +
+      "<p class='asm'>Assumptions, stated so you can disagree with them</p>" +
+      "<ul>" +
+      "<li>None of this says test less. The best testers run far more volume than average; they run it through cheap screens with kill criteria, and confirm before they scale. The mistake this flags is not high cadence, it is crowning winners off screens.</li>" +
+      "<li>Both capacities are ceilings: they assume every purchase your budget buys counts toward testing. Real accounts split spend between proven ads and tests, so your true capacity is lower.</li>" +
+      "<li>Screening capacity assumes you cap each new creative at roughly " + SCREEN_CPAS + " CPAs of spend before the kill-or-keep call, a deliberate structure. Left alone, Meta's delivery concentrates spend and auditions fewer creatives than this ceiling implies.</li>" +
+      "<li>Meta's learning-phase guidance (~50 conversions per ad set per week) is about delivery stability, not winner-calling. The thresholds here come from significance math, which is the stricter and more honest bar.</li>" +
+      "<li>Your weekly numbers are a 30-day average, which is steadier than a single week but slower to show a change.</li>" +
+      "<li>" + (hasAttr
+        ? "Purchases come from your Meta purchase count, the stricter input. The fallback (store revenue over Meta spend) would count organic and repeat revenue as if ads drove it."
+        : "With no Meta purchases entered, weekly purchases are estimated from store revenue over Meta spend, which counts organic and repeat revenue as if ads drove it. That can flatter this verdict; enter your Meta purchases in section 2.") + "</li>" +
+      "</ul>";
+
+    /* ---------- Section 5: why-now line (their own math, not an invented reason) ---------- */
+    var whyNow;
+    if(contrib <= 0){
+      whyNow = "Why now: at these numbers every order costs you money before ads. That is a today problem.";
+    } else if(isFinite(b.mer) && bizNum < 0){
+      whyNow = "Why now: at your numbers the store loses roughly <strong>" + money(-bizNum) + "</strong> every month you wait.";
+    } else if(hasMeta && m.first < 0 && pbOk && cash30 < cac && ltgp >= cac){
+      whyNow = "Why now: each new Meta customer takes about <strong>" + pbMonth + "</strong> months to pay back, so every month of growth ties up cash that faster payback would free.";
+    } else if(hasMeta && m.first < 0 && !(pbOk && cash30 >= cac)){
+      whyNow = "Why now: at your numbers, Meta's purchases lose roughly <strong>" + money(-m.month) + "</strong> a month on their first order, and a year of repeat orders doesn't earn it back.";
+    } else {
+      whyNow = "Why now: winners decay every week they run. A library that compounds starts whenever you start it.";
+    }
+    $("why-now").innerHTML = whyNow;
+
+    /* ---------- Phone live bar ---------- */
+    lb.s1 = "<strong>Kept per order " + money(o.contrib,2) + "</strong><span>break-even " + (isFinite(o.beRoas) ? x2(o.beRoas) : "n/a") + "</span>";
+    lb.s2 = (isFinite(b.mer) ? pill(bizPays ? "pays" : "loses", "Store " + signed(bizNum)) : "") + (hasMeta ? pill(metaPays ? "pays" : "loses", "Meta " + signed(m.first,2)) : "");
+    lb.s3 = pbOk ? "<strong>30-day " + ratio(r30x) + " · LTGP:CAC " + ratio(rLtv) + "</strong>" + pill(pbCls, pbTag) : "";
+    lb.s4 = "<strong>Screen ~" + screenStr + " · Confirm " + (confirmCeil >= 1 ? "~" + confirmCeil : "<1") + "</strong>" + pill(vClass, vTag);
+    renderBar();
+  }
+
+  // Phone live bar: show while a section's inputs are on screen and its results are not.
+  var vis = { s1:false, res1:false, s2:false, gap:false, s3:false, res3:false, s4:false, res4:false };
+  function renderBar(){
+    var bar = $("live-bar");
+    var mode = null;
+    if(vis.s4 && !vis.res4){ mode = "s4"; }
+    else if(vis.s3 && !vis.res3 && !vis.s4){ mode = "s3"; }
+    else if(vis.s2 && !vis.gap && !vis.s3){ mode = "s2"; }
+    else if(vis.s1 && !vis.res1 && !vis.s2){ mode = "s1"; }
+    lb.mode = mode;
+    if(mode && lb[mode]){ $("lb-val").innerHTML = lb[mode]; bar.classList.add("on"); }
+    else { bar.classList.remove("on"); }
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+      renderBar();
+    }, {threshold: 0.05});
+    Object.keys(vis).forEach(function(id){ io.observe($(id)); });
+  }
+  $("live-bar").addEventListener("click", function(){
+    var t = { s1:"res1", s2:"gap", s3:"res3", s4:"res4" }[lb.mode] || "res1";
+    $(t).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("live-bar").addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("live-bar").click(); }
+  });
+
+  inputs.forEach(function(id){
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+
+  function setCogsMode(usd){
+    var wasUsd = $("cogs-usd").classList.contains("on");
+    if(wasUsd === usd){ return; }
+    var aov = Math.max(parseFloat($("aov").value) || 0.01, 0.01);
+    var v = parseFloat($("cogs").value);
+    if(isFinite(v)){
+      $("cogs").value = usd ? (Math.round(v/100*aov*100)/100) : (Math.round(v/aov*100*10)/10);
+    }
+    $("cogs-usd").classList.toggle("on", usd);
+    $("cogs-pct").classList.toggle("on", !usd);
+    $("cogs-usd").setAttribute("aria-pressed", usd ? "true" : "false");
+    $("cogs-pct").setAttribute("aria-pressed", usd ? "false" : "true");
+    $("cogs-unit-l").hidden = !usd;
+    $("cogs-unit-r").hidden = usd;
+    $("cogs").classList.toggle("pl", usd);
+    $("cogs").classList.toggle("pr", !usd);
+    $("cogs").step = usd ? "0.5" : "1";
+    $("cogs-hint").textContent = usd ? "Per order, as an amount." : "As a share of order value.";
+    calc();
+  }
+  $("cogs-usd").addEventListener("click", function(){ setCogsMode(true); });
+  $("cogs-pct").addEventListener("click", function(){ setCogsMode(false); });
+
+  $("platform").addEventListener("change", function(){
+    var custom = $("platform").value === "custom";
+    $("custom-fee-wrap").hidden = !custom;
+    $("platform-hint").textContent = custom
+      ? "Everything you pay to take an order: processor, platform and any BNPL or subscription app, as a share plus a fixed amount per order."
+      : "Published online card rates, as of October 2026.";
+    calc();
+  });
+
+  // Copy-address fallback (works for any mail provider).
+  $("copy-btn").addEventListener("click", function(){
+    var btn = $("copy-btn");
+    var done = function(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy address"; }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("cvetkovicd050@gmail.com").then(done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = "cvetkovicd050@gmail.com"; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+    }
+  });
+
+  // Per-channel source tag (?src=profile|proposal|post). No tracking, client-side only.
+  // Upwork pre-contract contexts (proposal/profile/upwork) hide the direct-email row entirely:
+  // contact stays on-platform, per Upwork's circumvention rules.
+  try {
+    var src = new URLSearchParams(location.search).get("src");
+    if(!src){ try { src = sessionStorage.getItem("dc_src"); } catch(e2){} }
+    if(src && /^[a-z][a-z-]{0,19}$/.test(src)){
+      if(src === "proposal" || src === "profile" || src === "upwork"){
+        $("email-row").style.display = "none";
+        if(src === "profile" || src === "upwork"){
+          document.querySelector(".cta-primary").textContent = "Screenshot your results and send it to me in an Upwork message. Your leak map lands within 48 hours.";
+        }
+      } else {
+        var gb = $("gmail-btn");
+        gb.href = gb.href + "%20via%20" + src;
+      }
+    }
+  } catch(e){}
+
+  calc();
+})();
+</script>
+</body>
+</html>
