@@ -20,6 +20,8 @@
 .rrc{--wrap:1120px}
 .rrc .tile{min-height:0;height:auto}
 .rrc .text-col{text-align:left;margin:0}
+.upwork-safe .site-header .btn,.upwork-safe .site-nav,.upwork-safe .footer-links,.upwork-safe .social-row{display:none !important}
+.upwork-safe .wordmark{cursor:default}
 .rrc-foot{border-top:1px solid var(--hairline);padding:24px 0;font-size:14px;color:var(--muted)}
 .rrc-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rrc h1,.rrc h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;margin:0;color:var(--ink);text-wrap:balance}
@@ -1185,10 +1187,12 @@ details.how{margin-top:24px;border:1px solid var(--hairline);border-radius:4px;p
     if(!src){ try { src = sessionStorage.getItem("dc_src"); } catch(e2){} }
     if(src && /^[a-z][a-z-]{0,19}$/.test(src)){
       if(src === "proposal" || src === "profile" || src === "upwork"){
+        // Upwork-safe mode: nothing on the page routes the visitor off Upwork (no email, no booking pill,
+        // no site navigation, no social links, no linked wordmark), and the CTA points back to Upwork.
         $("email-row").style.display = "none";
-        if(src === "profile" || src === "upwork"){
-          document.querySelector(".cta-primary").textContent = "Screenshot your results and send it to me in an Upwork message. Your leak map lands within 48 hours.";
-        }
+        document.body.classList.add("upwork-safe");
+        Array.prototype.forEach.call(document.querySelectorAll(".wordmark"), function(w){ w.removeAttribute("href"); });
+        document.querySelector(".cta-primary").textContent = "Screenshot your results and send it to me in an Upwork message. Your leak map lands within 48 hours.";
       } else {
         var gb = $("gmail-btn");
         gb.href = gb.href + "%20via%20" + src;
