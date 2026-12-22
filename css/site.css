@@ -1615,3 +1615,16 @@ html, body { overflow-x: clip; }
   .mproof__fig--end { color: var(--accent); }
 }
 @media (max-width: 640px) { .tile-grid .tile:first-child { display: none; } }
+
+/* $102k proof (2026-12-22): taller dashboard card in the hero, bar chart on the gaming case study. */
+.chart-bar { fill: var(--tile-2); }
+.chart-bar--accent { fill: var(--accent); }
+.chart-label--strong { fill: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .durability-chart .chart-label { font-size: 20px; } }
+@media (min-width: 641px) {
+  .fan { height: 470px; }
+  .fan__card:nth-child(1) { top: 300px; }
+  .fan__card:nth-child(2) { top: 215px; left: 8%; }
+  .fan__card--top:nth-child(3) { top: 0; left: 18%; transform: rotate(1.5deg); }
+  .fan__chip--start { top: 400px; }
+}
